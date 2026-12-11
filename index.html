@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0d">
+  <title>My Growth Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="My Growth Calendar home">
+        <span class="brand-mark">✳</span><span class="brand-copy">MY GROWTH<small>CALENDAR</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-link" data-view="calendar"><span>▦</span> Calendar</button>
+        <button class="nav-link" data-view="habits"><span>✓</span> Habits</button>
+        <button class="nav-link" data-view="goals"><span>◎</span> Goals & milestones</button>
+        <button class="nav-link" data-view="analytics"><span>▥</span> Analytics</button>
+      </nav>
+      <div class="side-label tools-label">PERSONAL</div>
+      <nav class="navigation" aria-label="Personal tools">
+        <button class="nav-link" data-view="countdowns"><span>◷</span> Countdowns</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-mini"><span class="quote-star">✳</span><p id="sidebar-quote">Small steps, every day.</p><small>DAILY REMINDER</small></div>
+        <button class="profile-button" data-view="settings"><span class="avatar" id="avatar">G</span><span><b id="sidebar-name">Your journey</b><small>Personal space</small></span><span class="profile-dots">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu-toggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>MY SPACE</span><b>/</b><strong id="page-title">Overview</strong></div>
+        <div class="top-actions"><span class="today-chip"><i></i><span id="top-date"></span></span><button class="icon-button" data-view="settings" title="Settings" aria-label="Settings">⚙</button></div>
+      </header>
+      <div class="content" id="content">
+        <section class="view active" id="view-overview">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL COMMAND CENTRE</div><h1 id="greeting">Make today count<span>.</span></h1><p class="subheading" id="welcome-date"></p></div>
+            <button class="button button-quiet" data-view="calendar">View calendar <span>↗</span></button>
+          </div>
+          <div class="stats-grid" id="dashboard-stats"></div>
+          <div class="dashboard-grid">
+            <article class="card focus-card">
+              <div class="card-heading"><div><div class="eyebrow">YOUR DAY, YOUR PACE</div><h2>Today's habits</h2></div><button class="text-button" data-view="habits">All habits <span>→</span></button></div>
+              <div id="today-habits" class="today-list"></div>
+              <button class="add-inline" id="quick-add-habit"><span>＋</span> Add a habit</button>
+            </article>
+            <article class="card countdown-feature">
+              <div class="card-heading"><div><div class="eyebrow">THE NEXT CHAPTER</div><h2>2027: My Year of Growth</h2></div><span class="year-icon">✳</span></div>
+              <p class="muted">A little closer to the person you're becoming.</p>
+              <div class="countdown-units" id="primary-countdown"></div>
+              <div class="countdown-footer"><span><i class="live-dot"></i> COUNTING DOWN TO JAN 1, 2027</span><button class="text-button" data-view="countdowns">All countdowns →</button></div>
+            </article>
+            <article class="card week-card">
+              <div class="card-heading"><div><div class="eyebrow">SHOWING UP ADDS UP</div><h2>This week</h2></div><span class="week-total" id="week-total"></span></div>
+              <div class="week-bars" id="week-bars"></div>
+              <div class="week-foot"><span>Weekly completion</span><b id="week-percent">0%</b></div>
+              <div class="progress-track"><span id="week-progress"></span></div>
+            </article>
+            <article class="card quote-card"><div class="quote-large">“</div><div class="eyebrow">A THOUGHT FOR TODAY</div><blockquote id="daily-quote"></blockquote><div class="quote-attribution">— A GENTLE REMINDER</div><button class="text-button" id="new-quote">Another thought ↻</button></article>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow">KEEP YOUR EYES ON WHAT MATTERS</div><h2>Goals in motion</h2></div><button class="text-button" data-view="goals">See all goals →</button></div>
+          <div id="overview-goals" class="goal-preview-grid"></div>
+          <article class="card notes-card">
+            <div class="card-heading"><div><div class="eyebrow">CLEAR YOUR HEAD</div><h2>Daily notes</h2></div><span class="saved-label" id="notes-saved">SAVED AUTOMATICALLY</span></div>
+            <textarea id="daily-notes" rows="3" placeholder="What are you thinking about today? Capture a win, a lesson, or a thought for tomorrow..."></textarea>
+          </article>
+        </section>
+
+        <section class="view" id="view-calendar">
+          <div class="page-intro"><div><div class="eyebrow">YOUR PROGRESS, OVER TIME</div><h1>Growth calendar<span>.</span></h1><p class="subheading">Every day is a chance to keep your promise to yourself.</p></div></div>
+          <div class="calendar-layout">
+            <article class="card calendar-card">
+              <div class="calendar-toolbar"><button class="circle-button" id="prev-month" aria-label="Previous month">←</button><div class="month-title"><h2 id="calendar-month"></h2><button class="text-button" id="calendar-today">Today</button></div><button class="circle-button" id="next-month" aria-label="Next month">→</button></div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+              <div class="calendar-legend"><span><i class="legend-dot done-dot"></i>All done</span><span><i class="legend-dot partial-dot"></i>In progress</span><span><i class="legend-dot missed-dot"></i>Missed</span><span><i class="legend-dot empty-dot"></i>No check-ins</span></div>
+            </article>
+            <article class="card selected-day-card">
+              <div class="eyebrow">DAILY CHECK-IN</div><h2 id="selected-date-title"></h2><p class="muted" id="selected-date-summary"></p>
+              <div class="day-habits" id="selected-day-habits"></div>
+              <div class="day-note"><span>✎</span><label for="selected-day-notes">Notes for this day</label></div>
+              <textarea class="day-notes-input" id="selected-day-notes" rows="3" placeholder="Capture a thought, a win, or something to remember..."></textarea>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-habits">
+          <div class="page-intro page-intro-action"><div><div class="eyebrow">CONSISTENCY OVER PERFECTION</div><h1>Your habits<span>.</span></h1><p class="subheading">Build a routine that makes the future feel inevitable.</p></div><button class="button button-primary" id="add-habit">＋ Add a habit</button></div>
+          <div class="habit-summary" id="habit-summary"></div>
+          <div class="habit-manager" id="habit-manager"></div>
+        </section>
+
+        <section class="view" id="view-countdowns">
+          <div class="page-intro page-intro-action"><div><div class="eyebrow">MAKE THE FUTURE FEEL REAL</div><h1>Countdowns<span>.</span></h1><p class="subheading">Give your goals a date, then give today a direction.</p></div><button class="button button-primary" id="add-countdown">＋ New countdown</button></div>
+          <div id="countdown-list" class="countdown-grid"></div>
+        </section>
+
+        <section class="view" id="view-goals">
+          <div class="page-intro page-intro-action"><div><div class="eyebrow">A CLEAR DIRECTION CHANGES EVERYTHING</div><h1>Goals & milestones<span>.</span></h1><p class="subheading">Break down the big picture. Celebrate every bit of progress.</p></div><button class="button button-primary" id="add-goal">＋ Add a goal</button></div>
+          <div class="goal-summary" id="goal-summary"></div>
+          <div class="goals-list" id="goals-list"></div>
+        </section>
+
+        <section class="view" id="view-analytics">
+          <div class="page-intro"><div><div class="eyebrow">NOTICE HOW FAR YOU'VE COME</div><h1>Your progress<span>.</span></h1><p class="subheading">A little reflection can make a big difference.</p></div><button class="button button-quiet" id="monthly-report">Monthly report ↗</button></div>
+          <div class="analytics-stats" id="analytics-stats"></div>
+          <div class="analytics-grid">
+            <article class="card chart-card"><div class="card-heading"><div><div class="eyebrow">LAST 30 DAYS</div><h2>Daily performance</h2></div><span class="chart-legend"><i></i> Completion</span></div><div id="performance-chart" class="performance-chart"></div></article>
+            <article class="card chart-card"><div class="card-heading"><div><div class="eyebrow">HABIT BY HABIT</div><h2>Completion rates</h2></div></div><div id="habit-rates" class="habit-rates"></div></article>
+          </div>
+          <article class="card monthly-card"><div class="card-heading"><div><div class="eyebrow">YOUR MONTH IN REVIEW</div><h2>Monthly consistency</h2></div><div class="report-month"><button class="circle-button" id="prev-report">←</button><b id="report-month-label"></b><button class="circle-button" id="next-report">→</button></div></div><div id="monthly-summary"></div></article>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-intro"><div><div class="eyebrow">MAKE THIS SPACE YOURS</div><h1>Settings<span>.</span></h1><p class="subheading">Your data stays in this browser. Export a backup any time.</p></div></div>
+          <div class="settings-grid">
+            <article class="card settings-card"><div class="eyebrow">YOUR SPACE</div><h2>Personalize your dashboard</h2><label class="field-label" for="user-name">Your name</label><input id="user-name" class="text-input" maxlength="40" placeholder="What should we call you?"><label class="field-label" for="week-start">Week starts on</label><select id="week-start" class="text-input"><option value="1">Monday</option><option value="0">Sunday</option></select><button class="button button-primary" id="save-settings">Save settings</button></article>
+            <article class="card settings-card"><div class="eyebrow">BACKUP & RESTORE</div><h2>Your progress, protected</h2><p class="muted">Download your habits, check-ins, goals, notes and settings as a JSON backup. Restore it on this device whenever you need.</p><div class="settings-actions"><button class="button button-quiet" id="export-data">↓ Export backup</button><button class="button button-quiet" id="import-data">↑ Import backup</button><input id="import-file" type="file" accept=".json,application/json" hidden></div><div class="storage-status"><span class="live-dot"></span> Saved automatically on this device</div></article>
+            <article class="card settings-card danger-card"><div class="eyebrow">FRESH START</div><h2>Reset your tracking data</h2><p class="muted">This removes your check-ins and notes. Your habits, goals, and countdowns will stay.</p><button class="button button-danger" id="reset-checkins">Reset check-ins & notes</button><hr><p class="muted">To remove everything, including habits and goals, reset all data.</p><button class="text-button danger-text" id="reset-all">Reset all data</button></article>
+            <article class="card settings-card"><div class="eyebrow">YOUR PRIVACY</div><h2>Local by design</h2><p class="muted">Your information is stored in this browser using local storage. It is not sent to a server. Clearing browser data will remove it, so keep a backup if you switch devices or browsers.</p><div class="storage-status"><span class="privacy-lock">⌑</span> Private to this browser</div></article>
+          </div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>✳</span> Keep becoming. One day at a time.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="item-dialog" class="modal"><form method="dialog" id="item-form"><div class="modal-top"><span class="eyebrow" id="modal-kicker">MAKE IT YOURS</span><button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button></div><h2 id="modal-title"></h2><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="button button-quiet" id="modal-cancel">Cancel</button><button type="submit" class="button button-primary">Save</button></div></form></dialog>
+</body>
+</html>
